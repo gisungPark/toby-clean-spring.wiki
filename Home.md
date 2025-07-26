@@ -30,3 +30,33 @@ public class SplearnTestConfiguration {
 record MemberFinderTest(MemberFinder memberFinder, MemberRegister memberRegister, EntityManager entityManager) {
 }
 ```
+
+
+# ✅ springframework.validation
+```java
+@Service
+@Transactional
+@Validated
+@RequiredArgsConstructor
+public class MemberService implements MemberRegister {
+    private final MemberRepository memberRepository;
+    private final EmailSender emailSender;
+    private final PasswordEncoder passwordEncoder;
+
+    @Override
+    public Member register(@Valid MemberRegisterRequest registerRequest) {
+    }
+}
+```
+
+```java
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
+
+public record MemberRegisterRequest(
+        @Email String email,
+        @Size(min = 5, max = 20) String nickname,
+        @Size(min = 8, max = 100) String password) {
+}
+
+```
