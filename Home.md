@@ -60,3 +60,10 @@ public record MemberRegisterRequest(
 }
 
 ```
+
+
+# ✅ junit-platform.properties
+```
+spring.test.constructor.autowire.mode=all
+
+```
